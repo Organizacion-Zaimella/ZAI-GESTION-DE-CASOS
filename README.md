@@ -24,6 +24,8 @@ Para cada caso registra **número, Inicio Ruta, etapa verificada, solicitud, tec
 | Medio | Requiere diagnóstico o comprobar el impacto en otro proceso. |
 | Compleja | Cruza sistemas, fuentes o reglas; exige conciliación o pruebas más amplias. |
 
+Un caso que se resuelve solo en base de datos no se clasifica como **Compleja** por el volumen de datos o por requerir SQL. Si hay acceso autorizado, el cambio está acotado y se puede probar y validar, clasifícalo como **Fácil**; si falta diagnóstico o confirmar el alcance, como **Medio**.
+
 Mantén la cola en orden de antigüedad. Recomienda por separado un caso fácil para el piloto y explica qué falta confirmar antes de empezarlo.
 
 ### Ejemplos ficticios
@@ -36,7 +38,9 @@ Mantén la cola en orden de antigüedad. Recomienda por separado un caso fácil 
 
 ## 3. Continuar sin duplicar trabajo
 
-- Mantén un solo proceso de revisión y reutiliza el proyecto existente del área. Cuando se elija un caso, busca el registro, la tarea técnica o la sesión antes de crear otro.
+- Selecciona el caso y prepara primero tu propio análisis: qué solicita la persona, qué solución propones y qué falta validar.
+- En el equipo corporativo, busca el módulo en los proyectos de casos bajo `D:\CASOS`. Reutiliza el proyecto, el registro técnico y la sesión de Codex del caso si existen. Si existe el proyecto del módulo, pero no hay sesión para ese caso, abre una allí. Si no existe la carpeta del módulo, pide al usuario que cree o confirme `D:\CASOS\<MÓDULO>` y la habilite como proyecto de Codex; no abras una sesión suelta ni uses el módulo equivocado.
+- Pide a Codex que valide únicamente las preguntas técnicas pendientes con las fuentes autorizadas (páginas, código o base de datos). Devuelve al usuario un resumen de la solicitud, la propuesta de solución y las verificaciones pendientes. No ejecutes la propuesta sin autorización.
 - Registra decisiones, rama, commit, pruebas de TEST y siguiente paso en el registro autorizado del caso. Para retomar en otro Dot o en Codex, comparte en un canal interno la ruta al registro y la revisión exacta. Verifica que la cuenta de destino esté autorizada.
 - La revisión inicial es de **solo lectura**. No cambia etapas, no aprueba ni cierra casos, no contacta a solicitantes y no modifica sistemas. Cuando se autorice trabajar un caso concreto, valida primero en TEST; producción exige una decisión separada.
 - No publiques aquí IDs reales de casos, adjuntos, datos de clientes, secretos, enlaces internos ni identificadores de sesión. La clasificación real queda en el canal interno autorizado.
