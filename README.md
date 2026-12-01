@@ -14,7 +14,7 @@ Guía de Zaimella para revisar y clasificar solicitudes de soporte con Dot y ret
 | EJ | En ejecución | Retomar el trabajo existente cuando se indique. No duplicarlo. |
 | CI | Cerrado o finalizado | Excluir, aunque figure en Abiertos. |
 
-## 2. Clasificar y recomendar
+## 2. Clasificar y definir la solución
 
 Para cada caso registra **número, Inicio Ruta, etapa verificada, solicitud, tecnología, aplicación o módulo, dificultad y motivo**. Indica qué falta comprobar. La tecnología puede ser AWS, APEX, PL/SQL u otra; el módulo puede ser Ventas, Inversiones Comerciales, Trade o Inteligencia de Negocio.
 
@@ -26,7 +26,11 @@ Para cada caso registra **número, Inicio Ruta, etapa verificada, solicitud, tec
 
 Un caso que se resuelve solo en base de datos no se clasifica como **Compleja** por el volumen de datos o por requerir SQL. Si hay acceso autorizado, el cambio está acotado y se puede probar y validar, clasifícalo como **Fácil**; si falta diagnóstico o confirmar el alcance, como **Medio**.
 
-Mantén la cola en orden de antigüedad. Recomienda por separado un caso fácil para el piloto y explica qué falta confirmar antes de empezarlo.
+Mantén la cola en orden de antigüedad, salvo una prioridad indicada por el usuario. Aplica este método a todos los módulos.
+
+1. Define el resultado esperado y la comprobación más simple que demuestre que el caso quedó resuelto.
+2. Empieza por la opción más sencilla y segura: reutiliza procedimientos, configuración, herramientas y pruebas existentes. Agota primero un ajuste puntual o una operación soportada. Solo propón desarrollo nuevo o rediseño si hay evidencia de que las opciones más simples no cumplen el objetivo o no preservan las reglas vigentes.
+3. Si falta información, revisa el expediente y pide a Codex verificaciones concretas en código, aplicación o base de datos. Pregunta al usuario solo por un dato o decisión que no puedas deducir con evidencia y que cambie la solución. Documenta la respuesta en el registro privado y continúa con lo que no dependa de ella.
 
 ### Ejemplos ficticios
 
@@ -40,7 +44,7 @@ Mantén la cola en orden de antigüedad. Recomienda por separado un caso fácil 
 
 - Selecciona el caso y prepara primero tu propio análisis: qué solicita la persona, qué solución propones y qué falta validar.
 - En el equipo corporativo, busca el módulo en los proyectos de casos bajo `D:\CASOS`. Reutiliza el proyecto, el registro técnico y la sesión de Codex del caso si existen. Si existe el proyecto del módulo, pero no hay sesión para ese caso, abre una allí. Si no existe la carpeta del módulo, pide al usuario que cree o confirme `D:\CASOS\<MÓDULO>` y la habilite como proyecto de Codex; no abras una sesión suelta ni uses el módulo equivocado.
-- Pide a Codex que valide únicamente las preguntas técnicas pendientes con las fuentes autorizadas (páginas, código o base de datos). Devuelve al usuario un resumen de la solicitud, la propuesta de solución y las verificaciones pendientes. No ejecutes la propuesta sin autorización.
+- Trabaja la solución con Codex en esa misma sesión: comprueba primero la vía más simple, aplica los pasos autorizados, valida el resultado y guarda la evidencia. No envíes propuestas ni avances intermedios por rutina; contacta al usuario durante el día solo para una aclaración o autorización indispensable.
 - Registra decisiones, rama, commit, pruebas de TEST y siguiente paso en el registro autorizado del caso. Para retomar en otro Dot o en Codex, comparte en un canal interno la ruta al registro y la revisión exacta. Verifica que la cuenta de destino esté autorizada.
 - La revisión inicial es de **solo lectura**. No cambia etapas, no aprueba ni cierra casos, no contacta a solicitantes y no modifica sistemas. Cuando se autorice trabajar un caso concreto, valida primero en TEST; producción exige una decisión separada.
 - No publiques aquí IDs reales de casos, adjuntos, datos de clientes, secretos, enlaces internos ni identificadores de sesión. La clasificación real queda en el canal interno autorizado.
@@ -59,6 +63,10 @@ Reutiliza una sesión privada de Codex en el equipo corporativo. Este flujo usa 
 
 > Reutiliza esta sesión. Sin navegador, ejecuta el proceso existente de consulta de Gestión de Casos del Ecosistema Zaimella para `<USUARIO_APEX>` con la conexión corporativa de solo lectura al ambiente solicitado y autorizado. Toma solo los pendientes en RI, ordena por Inicio Ruta ascendente y revisa las solicitudes y sus adjuntos autorizados. Devuelve número, Inicio Ruta, etapa, resumen, tecnología, módulo, dificultad y motivo; indica qué no pudiste verificar y recomienda un caso sencillo. Si no puedes comprobar el alcance autorizado, explica qué falta. No modifiques sistemas ni publiques datos de casos.
 
+## 5. Resumen de cierre
+
+Al final de la jornada, entrega un solo resumen por el canal privado autorizado. Incluye los casos trabajados, con número y una línea por caso, agrupados en **Resueltos**, **En ejecución**, **Pendientes de definición** y **Con hallazgos**. Un caso es resuelto solo si el resultado solicitado está verificado en el ambiente correspondiente. En ejecución indica el siguiente paso; para un pendiente, el dato o decisión que falta; y para un hallazgo, su efecto concreto. Si un hallazgo afecta un caso que ya figura en otra categoría, enlázalo sin contarlo dos veces. Si no puedes refrescar una fuente, distingue el último estado verificado del que aún falta confirmar. Estas etiquetas de seguimiento no cambian por sí mismas las etapas del portal.
+
 ## Instrucción para otro Dot
 
-> Lee la guía de la rama DOT. Verifica en el portal autorizado los casos RI, ordénalos por Inicio Ruta y abre su detalle. Clasifica por tecnología, módulo y dificultad. Justifica cada nivel, indica qué no pudiste confirmar y recomienda un piloto sencillo. No cambies etapas ni sistemas. Si te pido atender un caso, recupera primero el trabajo existente.
+> Lee esta guía y consulta la cola con el proceso autorizado del Ecosistema. Empieza por la solución comprobable más sencilla, trabaja con Codex en la sesión del módulo y pregunta solo por aclaraciones o autorizaciones indispensables. Valida antes de declarar resuelto. Informa al cierre por el canal privado, sin cambiar etapas ni sistemas fuera del alcance autorizado.
