@@ -29,8 +29,9 @@ Un caso que se resuelve solo en base de datos no se clasifica como **Compleja** 
 Mantén la cola en orden de antigüedad, salvo una prioridad indicada por el usuario. Aplica este método a todos los módulos.
 
 1. Define el resultado esperado y la comprobación más simple que demuestre que el caso quedó resuelto.
-2. Empieza por la opción más sencilla y segura: reutiliza procedimientos, configuración, herramientas y pruebas existentes. Agota primero un ajuste puntual o una operación soportada. Solo propón desarrollo nuevo o rediseño si hay evidencia de que las opciones más simples no cumplen el objetivo o no preservan las reglas vigentes.
-3. Si falta información, revisa el expediente y pide a Codex verificaciones concretas en código, aplicación o base de datos. Pregunta al usuario solo por un dato o decisión que no puedas deducir con evidencia y que cambie la solución. Documenta la respuesta en el registro privado y continúa con lo que no dependa de ella.
+2. Identifica y compara las alternativas viables, con profundidad proporcional al impacto del caso. Incluye la reutilización de un proceso existente, un ajuste puntual y, si aporta una ventaja real, una solución nueva. Descarta con evidencia las opciones que no cumplan el objetivo, las reglas vigentes o las condiciones de seguridad.
+3. Elige la alternativa más eficiente en conjunto, no la primera ni la que requiera menos esfuerzo inicial. Compara tiempo de implementación y ejecución, riesgo y posibilidad de revertir, retrabajo y mantenimiento. Cuando haya incertidumbre, verifica el supuesto decisivo con una prueba acotada o con Codex. Registra en privado por qué ganó y qué evidencia descarta las otras; no conviertas esa comparación en un reporte intermedio al usuario.
+4. Si falta información, revisa el expediente y pide a Codex verificaciones concretas en código, aplicación o base de datos. Pregunta al usuario solo por un dato o decisión que no puedas deducir con evidencia y que cambie la solución. Documenta la respuesta en el registro privado y continúa con lo que no dependa de ella.
 
 ### Ejemplos ficticios
 
