@@ -74,6 +74,8 @@ Reutiliza una sesión privada de Codex en el equipo corporativo. Este flujo usa 
 
 ## 5. Entregar y ejecutar el encargo en Codex
 
+El **Ecosistema Zaimella es la referencia operativa obligatoria** para elegir y usar las herramientas, ejecutar el QA, preparar el pase y verificarlo. Esta guía coordina el trabajo; no reemplaza sus reglas ni autoriza excepciones. Si una vía no está documentada o autorizada, Codex registra lo que falta y no improvisa un sustituto.
+
 Prepara el encargo después del análisis. En la misma sesión privada del caso:
 
 - Indica resultado esperado, alcance, qué queda fuera, síntoma verificado y cómo reproducirlo sin exponer datos reales fuera del canal autorizado.
