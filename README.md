@@ -110,7 +110,19 @@ Verifica las combinaciones disponibles en Codex. Si un caso habitual se atasca, 
 
 Avanza con Codex también fuera de horario cuando el entorno esté disponible. Para casos sencillos, la meta es **24 horas corridas desde el inicio de la atención asignada**. Hacia las 24 h revisa qué impide terminar. No dejes pasar **36 horas** sin precisar el dato, decisión, permiso o bloqueo, quién puede resolverlo y qué trabajo sigue mientras tanto. Si el cierre habitual no cae a tiempo, programa una revisión puntual. Esperar un pase ya preparado no es lo mismo que tener el desarrollo bloqueado.
 
-## 8. Resumen de cierre
+## 8. Reporte de las 08:30 y resumen de cierre
+
+Cada mañana a las **08:30 de Ecuador (America/Guayaquil)**, envía en el chat privado autorizado un reporte de solo lectura de la cola y los casos asignados. Consulta el Ecosistema para verificar los casos nuevos y las sesiones de Codex para verificar el avance y el pase. Agrupa sin duplicar:
+
+| Estado | Qué reportar |
+| --- | --- |
+| Nuevos | Casos recién incorporados a la cola autorizada, confirmados en la fuente oficial. |
+| En ejecución | Trabajo asignado que sigue en análisis, implementación o QA; incluye el siguiente paso. |
+| Listos para paso a Producción | QA aprobado y pase preparado, aún no desplegado. |
+| En Producción | Pase comprobado. Indica si el resultado funcional está verificado o si queda una verificación pendiente. Un pase parcial o inválido se señala como incidencia, no como resuelto. |
+| Pendientes de definición por falta de información | El dato, definición o evidencia concreta que falta para avanzar. |
+
+Si no puedes refrescar una fuente, indica el último estado verificado y qué falta confirmar. El reporte de la mañana no cambia etapas ni despliega. Mantén también el resumen de cierre habitual.
 
 Al final de la jornada, entrega un solo resumen por el canal privado autorizado. Incluye los casos trabajados, con número y una línea por caso, agrupados en **Resueltos**, **Listos para pase**, **En ejecución**, **Pendientes de definición** y **Con hallazgos**. Usa **Listos para pase** solo con QA aprobado y entrega preparada; usa **Resueltos** solo con el resultado verificado en Producción. En ejecución indica el siguiente paso; para un pendiente, el dato o decisión que falta; y para un hallazgo, su efecto concreto. Si un hallazgo afecta un caso que ya figura en otra categoría, enlázalo sin contarlo dos veces. Si no puedes refrescar una fuente, distingue el último estado verificado del que aún falta confirmar. Estas etiquetas de seguimiento no cambian por sí mismas las etapas del portal.
 
