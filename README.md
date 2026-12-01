@@ -1,12 +1,19 @@
 # Resolución de casos con Dot
 
-Guía de Zaimella para revisar y clasificar solicitudes de soporte con Dot y retomar el trabajo técnico con Codex. El portal de casos es la fuente oficial; este repositorio documenta el proceso, no contiene expedientes.
+Guía operativa de Zaimella para llevar un caso desde la consulta hasta la verificación en Producción. Funciona para cualquier Dot con acceso autorizado. El portal de Gestión de Casos es la fuente oficial; este repositorio documenta el método, no contiene expedientes.
+
+| Responsable | Función |
+| --- | --- |
+| Dot | Consulta y clasifica; define el resultado y la solución mínima; prepara el encargo para Codex, verifica su entrega y comunica el cierre. |
+| Ecosistema Zaimella | Proporciona los procesos, estándares, skills, herramientas y controles autorizados de consulta, desarrollo, QA y pase. |
+| Codex | Reutiliza la sesión del módulo; verifica el punto exacto del cambio, implementa dentro del alcance, ejecuta el QA autorizado y prepara el pase. |
+| Líder de Zaimella | Da el pase a Producción de los casos con QA aprobado. Dot y Codex no tienen autorización general para desplegar. |
 
 ## 1. Revisar la cola
 
-1. Entra al portal de **Gestión de casos → Mesa de Trabajo → Mis Casos → Abiertos** con una sesión corporativa autorizada. Usa el resumen diario de Gestión de casos como referencia; si hay diferencias, verifica la etapa y el historial en el portal.
-2. En la primera revisión, toma **solo RI** y ordena de más antiguo a más reciente por **Inicio Ruta**. Abre el caso desde el título y revisa la solicitud y los adjuntos a los que tengas acceso.
-3. Si no puedes confirmar una etapa o un detalle, indícalo como pendiente. No presentes un estado anterior como actual.
+1. Consulta **Gestión de casos → Mesa de Trabajo → Mis Casos → Abiertos** (APEX 105:100) mediante el proceso corporativo del Ecosistema descrito en la sección 4. Usa el correo diario como referencia, no como fuente de etapa. Si hay diferencias, confirma la etapa y el historial con la fuente oficial, usando los permisos de la sesión corporativa.
+2. En la primera revisión, toma **solo RI** y ordena de más antiguo a más reciente por **Inicio Ruta**. Lee el detalle equivalente al que abre el título, más el historial y los adjuntos pertinentes para los que tengas acceso. Para volver a analizar un caso asignado, recupera su versión vigente por la vía autorizada, aunque ya no aparezca en el listado inicial.
+3. Si no puedes confirmar una etapa o un detalle, indícalo como pendiente. No presentes un estado anterior como actual. En la primera revisión recomienda un caso sencillo, pero no asumas autorización para trabajar toda la cola.
 
 | Etapa | Significado | Cómo tratarla |
 | --- | --- | --- |
@@ -31,7 +38,8 @@ Mantén la cola en orden de antigüedad, salvo una prioridad indicada por el usu
 1. Define el resultado esperado y la comprobación más simple que demuestre que el caso quedó resuelto.
 2. Identifica y compara las alternativas viables, con profundidad proporcional al impacto del caso. Incluye la reutilización de un proceso existente, un ajuste puntual y, si aporta una ventaja real, una solución nueva. Descarta con evidencia las opciones que no cumplan el objetivo, las reglas vigentes o las condiciones de seguridad.
 3. Elige la alternativa más eficiente en conjunto, no la primera ni la que requiera menos esfuerzo inicial. Compara tiempo de implementación y ejecución, riesgo y posibilidad de revertir, retrabajo y mantenimiento. Cuando haya incertidumbre, verifica el supuesto decisivo con una prueba acotada o con Codex. Registra en privado por qué ganó y qué evidencia descarta las otras; no conviertas esa comparación en un reporte intermedio al usuario.
-4. Si falta información, revisa el expediente y pide a Codex verificaciones concretas en código, aplicación o base de datos. Pregunta al usuario solo por un dato o decisión que no puedas deducir con evidencia y que cambie la solución. Documenta la respuesta en el registro privado y continúa con lo que no dependa de ella.
+4. Si falta información, revisa el expediente y pide a Codex verificaciones concretas en código, aplicación o base de datos. Usa **Por confirmar** solo para los datos que cambian el diagnóstico o el alcance. Pregunta al usuario solo si falta algo indispensable que no puedes resolver con evidencia; documenta la respuesta en privado y sigue con lo demás.
+5. Cumple el objetivo literal. Reutiliza un proceso existente si lo cumple; si no, crea solo la operación mínima. No añadas pantallas, botones, diálogos ni reglas ajenas al caso si el flujo existente permite resolverlo. Decide los valores por defecto y otros detalles sencillos y reversibles que no cambien las reglas del negocio. Si el punto del cambio está demostrado, nombra página, proceso, paquete, vista o tabla; si es un candidato, pide a Codex que lo verifique antes de editar.
 
 ### Ejemplos ficticios
 
@@ -64,10 +72,44 @@ Reutiliza una sesión privada de Codex en el equipo corporativo. Este flujo usa 
 
 > Reutiliza esta sesión. Sin navegador, ejecuta el proceso existente de consulta de Gestión de Casos del Ecosistema Zaimella para `<USUARIO_APEX>` con la conexión corporativa de solo lectura al ambiente solicitado y autorizado. Toma solo los pendientes en RI, ordena por Inicio Ruta ascendente y revisa las solicitudes y sus adjuntos autorizados. Devuelve número, Inicio Ruta, etapa, resumen, tecnología, módulo, dificultad y motivo; indica qué no pudiste verificar y recomienda un caso sencillo. Si no puedes comprobar el alcance autorizado, explica qué falta. No modifiques sistemas ni publiques datos de casos.
 
-## 5. Resumen de cierre
+## 5. Entregar y ejecutar el encargo en Codex
 
-Al final de la jornada, entrega un solo resumen por el canal privado autorizado. Incluye los casos trabajados, con número y una línea por caso, agrupados en **Resueltos**, **En ejecución**, **Pendientes de definición** y **Con hallazgos**. Un caso es resuelto solo si el resultado solicitado está verificado en el ambiente correspondiente. En ejecución indica el siguiente paso; para un pendiente, el dato o decisión que falta; y para un hallazgo, su efecto concreto. Si un hallazgo afecta un caso que ya figura en otra categoría, enlázalo sin contarlo dos veces. Si no puedes refrescar una fuente, distingue el último estado verificado del que aún falta confirmar. Estas etiquetas de seguimiento no cambian por sí mismas las etapas del portal.
+Prepara el encargo después del análisis. En la misma sesión privada del caso:
+
+- Indica resultado esperado, alcance, qué queda fuera, síntoma verificado y cómo reproducirlo sin exponer datos reales fuera del canal autorizado.
+- Nombra los objetos confirmados y separa las hipótesis. Di qué proceso hay que reutilizar primero y cuál es la solución mínima si no existe una vía apta.
+- Exige que Codex lea y siga el `AGENTS.md` y las guías del proyecto, abra los `SKILL.md` corporativos aplicables y use las herramientas, validadores y estándares del Ecosistema. En la entrega debe indicar cuáles usó y qué pruebas pudo ejecutar. Si falta una herramienta o un permiso, no debe saltarse el control.
+- Delimita qué cambios están autorizados, en qué ambiente y con qué datos de prueba. Incluye criterios de aceptación y regresión, y pide revisión exacta, evidencia, pasos de verificación y reversión. No envíes a Producción por haber autorizado el desarrollo o el QA.
+
+### Modelo según el trabajo
+
+| Trabajo | Opción preferida, si está disponible |
+| --- | --- |
+| Ajuste mecánico o puntual, causa y objeto conocidos | GPT‑6 Luna: medio para lo mecánico, alto para el ajuste; máximo si hace falta profundizar. |
+| Diagnóstico o trazabilidad entre pantalla, paquete y datos | GPT‑6.1 Terra: alto; muy alto si hay dependencias o riesgo relevante. |
+| Caso de alto impacto o necesidad técnica justificada | GPT‑6.2 Sol: alto, solo como excepción. |
+
+Verifica las combinaciones disponibles en Codex. Si un caso habitual se atasca, retoma la misma sesión con Luna máximo o Terra alto según el trabajo pendiente. Un primer fallo no justifica por sí solo usar Sol. Cambiar de modelo no resuelve falta de permisos, datos ni conexión.
+
+### Plantilla de ejecución
+
+> Retoma `<CASO_INTERNO>` en la sesión del módulo. Objetivo: `<RESULTADO_COMPROBABLE>`. Evidencia: `<HECHOS_VERIFICADOS>`. Intervén en `<OBJETO_CONFIRMADO>`; confirma primero `<OBJETO_CANDIDATO_O_SUPUESTO>`. Reutiliza `<PROCESO_EXISTENTE>`; si no cumple, aplica `<CAMBIO_MÍNIMO>`. No hagas `<FUERA_DE_ALCANCE>`. Sigue obligatoriamente el AGENTS.md, los skills y las herramientas del Ecosistema. Trabaja en `<AMBIENTE_AUTORIZADO>` y valida `<CRITERIOS_DE_ACEPTACIÓN_Y_REGRESIÓN>`. Deja evidencia, revisión, pasos de pase, verificación y reversión. No despliegues a Producción.
+
+## 6. QA, pase a Producción y verificación
+
+1. **QA antes del pase.** Usa los validadores y el entorno autorizado del Ecosistema. Para un ajuste pequeño, prueba el problema reportado y un control cercano; añade pruebas de permisos, compañía, reintentos o efectos sobre datos existentes cuando el cambio los pueda afectar. Si falta una prueba necesaria, no marques el caso **Listo para pase**.
+2. **Listo para pase.** En la misma sesión deja: revisión o artefacto exacto, objetos afectados, ambiente, pruebas y resultados, dependencias, instrucciones de pase, verificación posterior y reversión. La evidencia interna no se publica aquí.
+3. **Producción.** Agrupa los casos con QA aprobado para el pase después de las **17:00 de Ecuador (America/Guayaquil)**. El líder de Zaimella da el pase. La hora no sustituye la autorización y no limita el horario del desarrollo o QA.
+4. **Resuelto.** Tras el pase autorizado, verifica en Producción que se cumple el resultado original y registra la evidencia. Si el pase ya se hizo, pero falta verificar, informa **Pase realizado, verificación pendiente**, no **Resuelto**. Registra esta situación en el seguimiento interno; cambiar etapas del portal requiere la autorización que corresponda.
+
+## 7. Plazos y seguimiento
+
+Avanza con Codex también fuera de horario cuando el entorno esté disponible. Para casos sencillos, la meta es **24 horas corridas desde el inicio de la atención asignada**. Hacia las 24 h revisa qué impide terminar. No dejes pasar **36 horas** sin precisar el dato, decisión, permiso o bloqueo, quién puede resolverlo y qué trabajo sigue mientras tanto. Si el cierre habitual no cae a tiempo, programa una revisión puntual. Esperar un pase ya preparado no es lo mismo que tener el desarrollo bloqueado.
+
+## 8. Resumen de cierre
+
+Al final de la jornada, entrega un solo resumen por el canal privado autorizado. Incluye los casos trabajados, con número y una línea por caso, agrupados en **Resueltos**, **Listos para pase**, **En ejecución**, **Pendientes de definición** y **Con hallazgos**. Usa **Listos para pase** solo con QA aprobado y entrega preparada; usa **Resueltos** solo con el resultado verificado en Producción. En ejecución indica el siguiente paso; para un pendiente, el dato o decisión que falta; y para un hallazgo, su efecto concreto. Si un hallazgo afecta un caso que ya figura en otra categoría, enlázalo sin contarlo dos veces. Si no puedes refrescar una fuente, distingue el último estado verificado del que aún falta confirmar. Estas etiquetas de seguimiento no cambian por sí mismas las etapas del portal.
 
 ## Instrucción para otro Dot
 
-> Lee esta guía y consulta la cola con el proceso autorizado del Ecosistema. Empieza por la solución comprobable más sencilla, trabaja con Codex en la sesión del módulo y pregunta solo por aclaraciones o autorizaciones indispensables. Valida antes de declarar resuelto. Informa al cierre por el canal privado, sin cambiar etapas ni sistemas fuera del alcance autorizado.
+> Lee la versión vigente de esta guía en la rama `DOT`. Consulta la cola con el proceso autorizado del Ecosistema. Para cada caso asignado, define la solución mínima comprobable y entrega a Codex el encargo detallado en la sesión del módulo. Exige estándares y QA, controla el plazo, deja el pase listo para el líder y distingue «Listo para pase» de «Resuelto». Informa al cierre por el canal privado. No publiques expedientes ni cambies etapas o ambientes fuera del alcance autorizado.
