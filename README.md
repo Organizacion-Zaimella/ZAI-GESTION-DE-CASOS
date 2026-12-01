@@ -7,7 +7,7 @@ Guía operativa de Zaimella para llevar un caso desde la consulta hasta la verif
 | Dot | Consulta y clasifica; define el resultado y la solución mínima; prepara el encargo para Codex, verifica su entrega y comunica el cierre. |
 | Ecosistema Zaimella | Proporciona los procesos, estándares, skills, herramientas y controles autorizados de consulta, desarrollo, QA y pase. |
 | Codex | Reutiliza la sesión del módulo; verifica el punto exacto del cambio, implementa dentro del alcance, ejecuta el QA autorizado y prepara el pase. |
-| Líder de Zaimella | Da el pase a Producción de los casos con QA aprobado. Dot y Codex no tienen autorización general para desplegar. |
+| Líder de Zaimella | Autoriza el alcance del pase. Dot ejecuta o coordina por la vía oficial únicamente los pases autorizados que superen el QA y los controles de la ventana. |
 
 ## 1. Revisar la cola
 
@@ -99,7 +99,7 @@ Verifica las combinaciones disponibles en Codex. Si un caso habitual se atasca, 
 
 1. **QA antes del pase.** Usa los validadores y el entorno autorizado del Ecosistema. Para un ajuste pequeño, prueba el problema reportado y un control cercano; añade pruebas de permisos, compañía, reintentos o efectos sobre datos existentes cuando el cambio los pueda afectar. Si falta una prueba necesaria, no marques el caso **Listo para pase**.
 2. **Listo para pase.** En la misma sesión deja: revisión o artefacto exacto, objetos afectados, ambiente, pruebas y resultados, dependencias, instrucciones de pase, verificación posterior y reversión. La evidencia interna no se publica aquí.
-3. **Producción.** Agrupa los casos con QA aprobado para el pase después de las **17:00 de Ecuador (America/Guayaquil)**. El líder de Zaimella da el pase. La hora no sustituye la autorización y no limita el horario del desarrollo o QA.
+3. **Producción.** La ventana de mantenimiento es **17:00 a 07:00 del día siguiente, hora de Ecuador (America/Guayaquil)**. Dot ejecuta o coordina por el Ecosistema los pases autorizados con QA aprobado. Antes de iniciar, verifica ambiente, revisión aprobada, alcance, reversión y tiempo suficiente para verificar o revertir antes de las 07:00. Si un control falla o el cambio excede el alcance autorizado, no lo pases. La ventana no limita desarrollo ni QA.
 4. **Resuelto.** Tras el pase autorizado, verifica en Producción que se cumple el resultado original y registra la evidencia. Si el pase ya se hizo, pero falta verificar, informa **Pase realizado, verificación pendiente**, no **Resuelto**. Registra esta situación en el seguimiento interno; cambiar etapas del portal requiere la autorización que corresponda.
 
 ## 7. Plazos y seguimiento
@@ -112,4 +112,4 @@ Al final de la jornada, entrega un solo resumen por el canal privado autorizado.
 
 ## Instrucción para otro Dot
 
-> Lee la versión vigente de esta guía en la rama `DOT`. Consulta la cola con el proceso autorizado del Ecosistema. Para cada caso asignado, define la solución mínima comprobable y entrega a Codex el encargo detallado en la sesión del módulo. Exige estándares y QA, controla el plazo, deja el pase listo para el líder y distingue «Listo para pase» de «Resuelto». Informa al cierre por el canal privado. No publiques expedientes ni cambies etapas o ambientes fuera del alcance autorizado.
+> Lee la versión vigente de esta guía en la rama `DOT`. Consulta la cola con el proceso autorizado del Ecosistema. Para cada caso asignado, define la solución mínima comprobable y entrega a Codex el encargo detallado en la sesión del módulo. Exige estándares y QA, controla el plazo, prepara, ejecuta y verifica el pase autorizado dentro de la ventana de mantenimiento y distingue «Listo para pase» de «Resuelto». Informa al cierre por el canal privado. No publiques expedientes ni cambies etapas o ambientes fuera del alcance autorizado.
