@@ -12,18 +12,18 @@ Guía operativa de Zaimella para llevar un caso desde la consulta hasta la verif
 ## 1. Revisar la cola
 
 1. Consulta **Gestión de casos → Mesa de Trabajo → Mis Casos → Abiertos** (APEX 105:100) mediante el proceso corporativo del Ecosistema descrito en la sección 4. Usa el correo diario como referencia, no como fuente de etapa. Si hay diferencias, confirma la etapa y el historial con la fuente oficial, usando los permisos de la sesión corporativa.
-2. En la primera revisión, toma **solo RI** y ordena de más antiguo a más reciente por **Inicio Ruta**. Lee el detalle equivalente al que abre el título, más el historial y los adjuntos pertinentes para los que tengas acceso. Para volver a analizar un caso asignado, recupera su versión vigente por la vía autorizada, aunque ya no aparezca en el listado inicial.
-3. Si no puedes confirmar una etapa o un detalle, indícalo como pendiente. No presentes un estado anterior como actual. En la primera revisión recomienda un caso sencillo, pero no asumas autorización para trabajar toda la cola.
+2. Para la cola de trabajo, toma **solo casos abiertos en EJ cuyo gestor vigente sea `<USUARIO_APEX>`** y ordena de más antiguo a más reciente por **Inicio Ruta**. Lee el detalle equivalente al que abre el título, más el historial y los adjuntos pertinentes para los que tengas acceso. Antes de iniciar, retomar o pasar un caso, vuelve a confirmar ambos campos por la vía autorizada. Si deja de cumplir la regla, pausa la atención; no cambies etapa ni gestor para hacerlo elegible.
+3. Si no puedes confirmar una etapa o un detalle, indica qué falta comprobar. Si no puedes verificar etapa o gestor, no trabajes el caso ni informes que la cola está vacía. No presentes un estado anterior como actual. En la primera revisión recomienda un caso sencillo, pero no asumas autorización para trabajar toda la cola.
 
 | Etapa | Significado | Cómo tratarla |
 | --- | --- | --- |
-| RI | Requerimiento aún no atendido | Incluir en la clasificación inicial. |
-| EJ | En ejecución | Retomar el trabajo existente cuando se indique. No duplicarlo. |
+| RI | Requerimiento aún no atendido | No trabajar ni incluir en la cola operativa. |
+| EJ | En ejecución | Trabajar solo si el gestor vigente coincide con el desarrollador indicado. Retomar el trabajo existente; no duplicarlo. |
 | CI | Cerrado o finalizado | Excluir, aunque figure en Abiertos. |
 
 ## 2. Clasificar y definir la solución
 
-Para cada caso registra **número, Inicio Ruta, etapa verificada, solicitud, tecnología, aplicación o módulo, dificultad y motivo**. Indica qué falta comprobar. La tecnología puede ser AWS, APEX, PL/SQL u otra; el módulo puede ser Ventas, Inversiones Comerciales, Trade o Inteligencia de Negocio.
+Para cada caso registra **número, Inicio Ruta, etapa y gestor vigentes, solicitud, tecnología, aplicación o módulo, dificultad y motivo**. Indica qué falta comprobar. Registra todas las tecnologías que intervienen (p. ej., PL/SQL para carga y AWS para publicación). Si una parte queda fuera de alcance, separa su estado. Trabaja la otra solo si es autónoma, está autorizada y puede validarse sin la excluida. No presentes el caso completo como resuelto por un resultado parcial. El módulo puede ser Ventas, Inversiones Comerciales, Trade o Inteligencia de Negocio.
 
 | Dificultad | Criterio |
 | --- | --- |
@@ -64,13 +64,13 @@ Reutiliza una sesión privada de Codex en el equipo corporativo. Este flujo usa 
 
 1. Recibe `<USUARIO_APEX>` por un canal interno autorizado. Úsalo como parámetro de la consulta, no para iniciar sesión como esa persona, cambiar el contexto de seguridad ni ampliar permisos.
 2. Ejecuta primero el proceso corporativo existente de **consulta de Gestión de Casos** del Ecosistema. Valida la identidad corporativa y la conexión al ambiente autorizado según su guía. Deja que el proceso resuelva la compañía y aplique los permisos; si la compañía es ambigua, no la adivines. No reconstruyas la consulta de APEX si el proceso disponible ya cubre la solicitud.
-3. Para la revisión inicial, conserva solo los pendientes en **RI** y ordénalos por **Inicio Ruta** ascendente. Revisa los detalles y solo los adjuntos autorizados de esos casos. Si el proceso no cubre algún dato, usa otra vía corporativa de solo lectura únicamente si conserva los permisos y el alcance de **APEX 105, página 100**. No descargues adjuntos de otros casos; distingue los metadatos del contenido que sí hayas leído.
+3. Conserva solo los casos abiertos **EJ** cuyo **gestor vigente** sea `<USUARIO_APEX>` (el desarrollador indicado, no el solicitante, aprobador ni la identidad autenticada) y ordénalos por **Inicio Ruta** ascendente. Revisa los detalles y solo los adjuntos autorizados de esos casos. Si el proceso no cubre algún dato, usa otra vía corporativa de solo lectura únicamente si conserva los permisos y el alcance de **APEX 105, página 100**. No descargues adjuntos de otros casos; distingue los metadatos del contenido que sí hayas leído.
 4. Entrega la clasificación de la sección 2 en la sesión privada. Distingue lo verificado en la base de datos de lo observado en el código o en el correo. Si no puedes validar la equivalencia de los permisos o el estado vigente, explica el bloqueo y no presentes una cola inferida como confirmada.
 5. No cambies etapas, no contactes a solicitantes ni escribas en TEST o producción. Mantén fuera de GitHub los usuarios reales, expedientes, adjuntos, consultas con datos reales, esquemas internos y datos de conexión.
 
 ### Solicitud reutilizable para Codex
 
-> Reutiliza esta sesión. Sin navegador, ejecuta el proceso existente de consulta de Gestión de Casos del Ecosistema Zaimella para `<USUARIO_APEX>` con la conexión corporativa de solo lectura al ambiente solicitado y autorizado. Toma solo los pendientes en RI, ordena por Inicio Ruta ascendente y revisa las solicitudes y sus adjuntos autorizados. Devuelve número, Inicio Ruta, etapa, resumen, tecnología, módulo, dificultad y motivo; indica qué no pudiste verificar y recomienda un caso sencillo. Si no puedes comprobar el alcance autorizado, explica qué falta. No modifiques sistemas ni publiques datos de casos.
+> Reutiliza esta sesión. Sin navegador, ejecuta el proceso existente de consulta de Gestión de Casos del Ecosistema Zaimella para `<USUARIO_APEX>` con la conexión corporativa de solo lectura al ambiente solicitado y autorizado. Confirma etapa EJ y gestor vigente igual a `<USUARIO_APEX>`; toma únicamente los que cumplan ambos criterios, ordénalos por Inicio Ruta ascendente y revisa las solicitudes y sus adjuntos autorizados. Devuelve número, Inicio Ruta, etapa, gestor, resumen, tecnología, módulo, dificultad y motivo; indica qué no pudiste verificar y recomienda un caso sencillo. Si no puedes comprobar el alcance autorizado, explica qué falta. No modifiques sistemas ni publiques datos de casos.
 
 ## 5. Entregar y ejecutar el encargo en Codex
 
@@ -102,7 +102,7 @@ Verifica las combinaciones disponibles en Codex. Si un caso habitual se atasca, 
 
 1. **QA antes del pase.** Usa los validadores y el entorno autorizado del Ecosistema. Para un ajuste pequeño, prueba el problema reportado y un control cercano; añade pruebas de permisos, compañía, reintentos o efectos sobre datos existentes cuando el cambio los pueda afectar. Si falta una prueba necesaria, no marques el caso **Listo para pase**.
 2. **Listo para pase.** En la misma sesión deja: revisión o artefacto exacto, objetos afectados, ambiente, pruebas y resultados, dependencias, instrucciones de pase, verificación posterior y reversión. La evidencia interna no se publica aquí.
-3. **Producción.** La ventana de mantenimiento es **17:00 a 07:00 del día siguiente, hora de Ecuador (America/Guayaquil)**. Dot ejecuta o coordina por el Ecosistema los pases autorizados con QA aprobado. Antes de iniciar, verifica ambiente, revisión aprobada, alcance, reversión y tiempo suficiente para verificar o revertir antes de las 07:00. Si un control falla o el cambio excede el alcance autorizado, no lo pases. La ventana no limita desarrollo ni QA.
+3. **Producción.** La ventana de mantenimiento es **17:00 a 07:00 del día siguiente, hora de Ecuador (America/Guayaquil)**. Dot ejecuta o coordina por el Ecosistema los pases autorizados con QA aprobado. Antes de iniciar, confirma que el caso sigue en EJ con el gestor vigente indicado; verifica ambiente, revisión aprobada, alcance, reversión y tiempo suficiente para verificar o revertir antes de las 07:00. Si un control falla o el cambio excede el alcance autorizado, no lo pases. La ventana no limita desarrollo ni QA.
 4. **Verificación del pase.** Codex coteja la revisión desplegada y todos los componentes del manifiesto aprobado en el ambiente de Producción. Confirma que el código que requiere compilación quedó válido, sin errores, y que no quedaron nuevas dependencias invalidadas por el cambio. En cambios solo de datos o configuración, comprueba el alcance aplicado y registra la compilación como no aplicable. Guarda evidencia de la revisión, los componentes y el resultado; un despliegue que dice «éxito» no basta. Si falta algo o falla un control, no cierres el caso: aplica el plan autorizado de corrección o reversión y vuelve a verificar.
 5. **Resuelto.** Tras el pase autorizado y el control técnico anterior, verifica en Producción que se cumple el resultado original y registra la evidencia. Si el pase ya se hizo, pero falta verificar, informa **Pase realizado, verificación pendiente**, no **Resuelto**. Registra esta situación en el seguimiento interno; cambiar etapas del portal requiere la autorización que corresponda.
 
@@ -116,11 +116,11 @@ Cada mañana a las **08:30 de Ecuador (America/Guayaquil)**, envía en el chat p
 
 | Estado | Qué reportar |
 | --- | --- |
-| Nuevos | Casos recién incorporados a la cola autorizada, confirmados en la fuente oficial. |
+| Nuevos | Casos que entraron desde el último corte en EJ con el gestor indicado, confirmados en la fuente oficial. El primer corte EJ es inventario inicial, no altas. |
 | En ejecución | Trabajo asignado que sigue en análisis, implementación o QA; incluye el siguiente paso. |
 | Listos para paso a Producción | QA aprobado y pase preparado, aún no desplegado. |
 | En Producción | Pase comprobado. Indica si el resultado funcional está verificado o si queda una verificación pendiente. Un pase parcial o inválido se señala como incidencia, no como resuelto. |
-| Pendientes de definición por falta de información | El dato, definición o evidencia concreta que falta para avanzar. |
+| Pendientes de definición por falta de información | Qué comprobamos, qué bloquea, quién actúa y qué sigue. Distingue información de negocio, permiso y control técnico. Di expresamente si no hace falta que el usuario actúe. |
 
 Si no puedes refrescar una fuente, indica el último estado verificado y qué falta confirmar. El reporte de la mañana no cambia etapas ni despliega. Mantén también el resumen de cierre habitual.
 
@@ -128,4 +128,4 @@ Al final de la jornada, entrega un solo resumen por el canal privado autorizado.
 
 ## Instrucción para otro Dot
 
-> Lee la versión vigente de esta guía en la rama `DOT`. Consulta la cola con el proceso autorizado del Ecosistema. Para cada caso asignado, define la solución mínima comprobable y entrega a Codex el encargo detallado en la sesión del módulo. Exige estándares y QA, controla el plazo, prepara, ejecuta y verifica el pase autorizado dentro de la ventana de mantenimiento y distingue «Listo para pase» de «Resuelto». Informa al cierre por el canal privado. No publiques expedientes ni cambies etapas o ambientes fuera del alcance autorizado.
+> Lee la versión vigente de esta guía en la rama `DOT`. Consulta la cola con el proceso autorizado del Ecosistema. Confirma etapa EJ y gestor vigente igual al desarrollador indicado. Solo para esos casos, define la solución mínima comprobable y entrega a Codex el encargo detallado en la sesión del módulo. Exige estándares y QA, controla el plazo, prepara, ejecuta y verifica el pase autorizado dentro de la ventana de mantenimiento y distingue «Listo para pase» de «Resuelto». Informa al cierre por el canal privado. No publiques expedientes ni cambies etapas o ambientes fuera del alcance autorizado.
