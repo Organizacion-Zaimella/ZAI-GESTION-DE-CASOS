@@ -118,6 +118,13 @@ Verifica las combinaciones disponibles en Codex. Si un caso habitual se atasca, 
 
 Avanza con Codex también fuera de horario cuando el entorno esté disponible. Para casos sencillos, la meta es **24 horas corridas desde el inicio de la atención asignada**. Hacia las 24 h revisa qué impide terminar. No dejes pasar **36 horas** sin precisar el dato, decisión, permiso o bloqueo, quién puede resolverlo y qué trabajo sigue mientras tanto. Si el cierre habitual no cae a tiempo, programa una revisión puntual. Esperar un pase ya preparado no es lo mismo que tener el desarrollo bloqueado.
 
+### Detectar y recuperar bloqueos de Codex
+
+- Mientras un lote tenga trabajo activo, programa un control acotado **cada 15 minutos** si está disponible el equipo de Codex. Para cada caso, registra la fase, el último avance verificable y el siguiente paso. Pide que Codex deje un punto de reanudación al terminar cada fase, con los archivos, revisión y pruebas ya hechos. Antes de empezar, comprueba acceso y entorno de TEST para descubrir bloqueos temprano.
+- Si el trabajo sigue activo y hay evidencia de una operación larga, no lo interrumpas. Si pasan dos controles sin progreso visible, inspecciona antes de marcarlo detenido. Atiende errores o esperas explícitas en el primer control. Diferencia un fallo de herramienta, un permiso pendiente, una decisión de negocio y un equipo inaccesible; la falta de acceso no prueba que la sesión se detuvo.
+- Retoma en la misma sesión desde el último punto comprobado, con un siguiente paso concreto. Si el bloqueo afecta solo a una fase, adelanta lo independiente. No dupliques sesiones, no repitas una escritura sin conocer su resultado y no amplíes permisos para eludir controles.
+- Escala únicamente el bloqueo que requiera intervención y que no puedas resolver por el Ecosistema. Indica qué se completó, qué está detenido y qué acción puntual hace falta. Detén este control al terminar el lote o al llegar su cierre programado. El seguimiento de despliegues sigue siendo separado.
+
 ## 8. Reporte de las 08:30 y resumen de cierre
 
 Cada mañana a las **08:30 de Ecuador (America/Guayaquil)**, envía en el chat privado autorizado un reporte de solo lectura de la cola y los casos asignados. Consulta el Ecosistema para verificar los casos nuevos y las sesiones de Codex para verificar el avance y el pase. Agrupa sin duplicar:
