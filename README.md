@@ -142,6 +142,8 @@ Por cada caso abierto deja en Actividad privada la hora Ecuador, la última evid
 | Falta una decisión de negocio | Pide solo la definición indispensable que no se pueda resolver con lo ya acordado o con la evidencia disponible. Sigue con las partes independientes. |
 | Codex terminó desarrollo y QA | Marca «Listo para pase» solo al comprobar el artefacto, el QA, la reversión y el procedimiento ejecutable. Mantén el pase y la verificación en Producción como hitos separados. |
 
+**No esperes 30 minutos si ya sabes que se detuvo.** Los dos controles solo sirven para confirmar una pausa cuando Codex aún figura activo y no hay evidencia de progreso. Si el turno terminó, falló o está quieto con trabajo pendiente, retómalo en el mismo control. Antes de cerrar, verifica que produjo algo, que empezó el siguiente paso o que agotaste las vías autorizadas y registraste quién puede aportar la evidencia faltante. En el control siguiente, comprueba el resultado de lo encargado, no solo si la sesión aparece activa. Si un bloqueo crítico sigue sin vía después de 30 minutos y aún no lo comunicaste, avisa una vez en horario laboral con el impedimento concreto. No vuelvas a pedir permisos ya acordados ni repitas un intento agotado.
+
 **Ejemplo ficticio:** Codex termina una corrección, pero todavía falta probar que se pueda revertir. El Dot encarga esa prueba en la misma sesión y confirma que empezó. Si no hay un entorno autorizado para hacerla, deja la prueba preparada, identifica la vía oficial para conseguirlo y continúa los demás casos. La corrección no se marca lista por el solo hecho de que Codex haya terminado un turno.
 
 ## 8. Reporte de las 08:30 y resumen de cierre
