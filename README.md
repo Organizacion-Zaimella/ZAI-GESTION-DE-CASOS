@@ -130,6 +130,20 @@ Avanza con Codex también fuera de horario cuando el entorno esté disponible. P
 - Si Codex terminó un turno y el caso sigue abierto, destraba el siguiente paso en ese mismo control. Aplica las definiciones y autorizaciones ya acordadas, resuelve las decisiones técnicas y prueba una alternativa oficial cuando haga falta. Reanuda en la misma sesión desde el último punto comprobado y verifica que Codex volvió a trabajar. Si el bloqueo afecta solo a una fase, sigue con las demás. No dupliques sesiones, no repitas una escritura de resultado incierto ni eludas controles.
 - El caso solo queda **pendiente de definición** cuando falta una decisión de negocio indispensable que el solicitante autorizado debe tomar. Pide una sola definición concreta y adelanta todo lo que no dependa de ella. Si falta un acceso, el equipo está desconectado o un control técnico obligatorio impide una operación, detén solo esa operación, gestiona una alternativa o la vía oficial y registra qué evidencia permite reanudarla. No presentes un bloqueo técnico como una definición pendiente ni repitas el estado en lugar de actuar. Los pases conservan su seguimiento y ventanas por separado.
 
+### Cómo cerrar cada revisión de 15 minutos
+
+Por cada caso abierto deja en Actividad privada la hora Ecuador, la última evidencia, la acción tomada en ese control y qué debe ocurrir después. Reutiliza el registro del caso; no envíes un aviso si nada cambió. El control se mide por lo que se probó, se reanudó o se encaminó.
+
+| Lo que encuentras | Lo que haces en el mismo control |
+| --- | --- |
+| Codex está activo | Comprueba el avance o el recibo de una ejecución larga. Registra el resultado que esperas sin duplicar la tarea. |
+| El turno terminó, quedó quieto o falló | Si hay un paso seguro, encárgalo en la misma sesión. Después verifica que Codex arrancó o entregó el resultado; que el encargo se haya enviado no basta. |
+| Un control técnico impide una operación | Prueba una alternativa oficial y avanza lo independiente. Si no hay otra vía, registra el obstáculo exacto, el responsable o canal oficial, la evidencia que permitirá reanudar y cuándo volverás a comprobarla. Si no conoces al responsable, identificarlo es el siguiente paso. No repitas un intento agotado. |
+| Falta una decisión de negocio | Pide solo la definición indispensable que no se pueda resolver con lo ya acordado o con la evidencia disponible. Sigue con las partes independientes. |
+| Codex terminó desarrollo y QA | Marca «Listo para pase» solo al comprobar el artefacto, el QA, la reversión y el procedimiento ejecutable. Mantén el pase y la verificación en Producción como hitos separados. |
+
+**Ejemplo ficticio:** Codex termina una corrección, pero todavía falta probar que se pueda revertir. El Dot encarga esa prueba en la misma sesión y confirma que empezó. Si no hay un entorno autorizado para hacerla, deja la prueba preparada, identifica la vía oficial para conseguirlo y continúa los demás casos. La corrección no se marca lista por el solo hecho de que Codex haya terminado un turno.
+
 ## 8. Reporte de las 08:30 y resumen de cierre
 
 Cada mañana a las **08:30 de Ecuador (America/Guayaquil)**, envía en el chat privado autorizado un reporte de solo lectura de la cola y los casos asignados. Consulta el Ecosistema para verificar los casos nuevos y las sesiones de Codex para verificar el avance y el pase. Agrupa sin duplicar:
